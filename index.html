@@ -11,11 +11,13 @@
   header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px}
   h1{font-size:20px;font-weight:600}
   .meta{color:var(--muted);font-size:12px}
-  .header-right{display:flex;align-items:center;gap:16px;}
+  .header-right{display:flex;align-items:center;gap:12px;}
+  
   .toolbar-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center;}
   .toolbar-row span {color: var(--muted); font-size: 13px; margin-right: 4px;}
-  .toolbar button,.toolbar select{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:7px 12px;font-size:13px;cursor:pointer}
+  .toolbar button,.toolbar select,.toolbar input[type="date"]{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:6px 12px;font-size:13px;cursor:pointer;font-family:inherit;}
   .toolbar button.active{border-color:var(--accent);color:var(--accent)}
+  
   .table-wrap{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow-x:auto}
   table{width:100%;border-collapse:collapse;min-width:1150px}
   th,td{padding:11px 12px;text-align:left;font-size:13px;border-bottom:1px solid var(--border);vertical-align:top}
@@ -28,46 +30,80 @@
   tr:hover td{background:#1c202a}
   .tag{display:inline-block;padding:2px 7px;border-radius:5px;font-size:11px;background:#232734;color:var(--muted)}
   .tag.game{color:#7ee0a3;background:#173024}.tag.ai{color:#7ec8e0;background:#162a33}.tag.short{color:#e0b47e;background:#332a17}.tag.fin{color:#c79ee0;background:#2a1733}
-  
-  /* 置信度颜色 */
   .conf-confirmed { color: #2ea043; font-weight: bold; }
   .conf-suspect { color: #f0a04b; font-weight: bold; }
   .conf-clue { color: #9aa0ab; }
-  
   .warn{color:var(--warn);font-size:11px}
+  
   .pagination{display:flex;align-items:center;justify-content:space-between;margin-top:14px;flex-wrap:wrap;gap:8px}
   .pagination button{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:7px 14px;cursor:pointer;font-size:13px}
   .pagination button:disabled{opacity:.35;cursor:not-allowed}
   .page-info{color:var(--muted);font-size:13px}
   .empty{padding:40px;text-align:center;color:var(--muted)}
+  
   .auth-overlay{position:fixed;inset:0;background:rgba(10,12,18,.92);display:flex;align-items:center;justify-content:center;z-index:100}
   .auth-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:28px;width:340px}
   .auth-card h2{font-size:16px;margin-bottom:6px}.auth-card p{color:var(--muted);font-size:12px;margin-bottom:16px}
   .auth-card input{width:100%;padding:9px 12px;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;font-size:14px;margin-bottom:10px}
   .auth-card button{width:100%;padding:10px;background:var(--accent);color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer}
   .auth-err{color:#e06666;font-size:12px;margin-top:8px;min-height:16px}
+  
+  /* 按钮与弹窗 */
   #refreshBtn { background: var(--accent); color: #fff; border: none; padding: 7px 14px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 500; transition: 0.2s; }
   #refreshBtn:hover { filter: brightness(1.1); }
   #refreshBtn:disabled { opacity: 0.7; cursor: not-allowed; }
+  
+  .btn-settings { background: #333; color: #fff; border: none; padding: 7px 14px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 500; }
+  .btn-settings:hover { background: #444; }
+
+  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.8); display: none; align-items: center; justify-content: center; z-index: 200; }
+  .modal-content { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px; width: 500px; max-width: 90%; }
+  .modal-content h2 { font-size: 18px; margin-bottom: 12px; color: var(--text); }
+  .modal-content p { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+  .modal-content textarea { width: 100%; height: 200px; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 10px; font-family: monospace; font-size: 13px; margin-bottom: 12px; resize: vertical; }
+  .modal-content input { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 13px; margin-bottom: 12px; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
+  .modal-actions button { padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 13px; border: none; }
+  .btn-cancel { background: #333; color: #fff; }
+  .btn-save { background: var(--accent); color: #fff; }
 </style>
 </head>
 <body>
 <div class="auth-overlay" id="authOverlay">
   <div class="auth-card">
     <h2>出海App监测看板</h2>
-    <p>本地验证 · 默认口令 <code>overseas2026</code></p>
+    <p>默认口令 <code>overseas2026</code></p>
     <input type="password" id="authInput" placeholder="输入访问口令" autofocus>
     <button onclick="doAuth()">进入</button>
     <div class="auth-err" id="authErr"></div>
   </div>
 </div>
+
 <header>
   <div><h1>出海App监测看板</h1><div class="meta" id="metaLine">加载中…</div></div>
   <div class="header-right">
+    <button class="btn-settings" onclick="openMappingModal()">⚙️ 映射库配置</button>
     <button id="refreshBtn" onclick="manualRefresh()">🔄 刷新数据</button>
     <div class="meta" id="clockLine"></div>
   </div>
 </header>
+
+<!-- 映射库配置弹窗 -->
+<div class="modal-overlay" id="mappingModal">
+  <div class="modal-content">
+    <h2>编辑人工映射库</h2>
+    <p>格式：<strong>海外壳英文特征 : 国内真实公司名</strong>（每行一条）</p>
+    <textarea id="mappingText" placeholder="BIGO: 欢聚集团&#10;FunPlus: 趣加"></textarea>
+    
+    <p style="color:var(--warn);">⚠️ 首次保存需提供 GitHub Token（拥有 repo 权限），Token 只保存在你本地浏览器。</p>
+    <input type="password" id="githubToken" placeholder="输入 GitHub Token (如 ghp_xxx)">
+    
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeMappingModal()">取消</button>
+      <button class="btn-save" onclick="saveMappingToGithub()" id="saveMappingBtn">保存并同步</button>
+    </div>
+  </div>
+</div>
 
 <div class="toolbar" id="toolbar" style="display:none">
   <div class="toolbar-row" style="border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 8px; width: 100%;">
@@ -85,9 +121,12 @@
     <button data-filter="ai" onclick="setFilter('ai',this)">AI工具</button>
     <button data-filter="short" onclick="setFilter('short',this)">短剧</button>
     <button data-filter="fin" onclick="setFilter('fin',this)">金融</button>
-    <select id="windowSelect" onchange="render()" style="margin-left: 10px;">
-      <option value="180">近6个月</option><option value="120">近4个月</option><option value="90">近3个月</option>
-    </select>
+    
+    <span style="margin-left:20px;">时间筛选：</span>
+    <input type="date" id="startDate" onchange="render()" title="起始信息源时间">
+    <span style="margin:0 5px;color:var(--muted);">至</span>
+    <input type="date" id="endDate" onchange="render()" title="结束信息源时间">
+    <button onclick="clearDate()" style="padding:5px 10px;font-size:12px;">清除日期</button>
   </div>
 </div>
 
@@ -111,17 +150,18 @@
   <span class="page-info" id="pageInfo"></span>
   <button id="nextBtn" onclick="goPage(1)">下一页</button>
 </div>
+
 <script>
 const AUTH_KEY="overseas_board_auth",PASSWORD="overseas2026",PAGE_SIZE=20;
 let currentPage=0, currentFilter="all", currentPlatform="all", data=[];
-let sortTarget="default", sortOrder=0; // sortOrder: 0=默认, 1=升序, 2=降序
+let sortTarget="default", sortOrder=0; 
 
 function doAuth(){const v=document.getElementById("authInput").value.trim();if(v===PASSWORD){sessionStorage.setItem(AUTH_KEY,"1");document.getElementById("authOverlay").style.display="none";boot()}else{document.getElementById("authErr").textContent="口令不正确"}}
 document.getElementById("authInput").addEventListener("keydown",e=>{if(e.key==="Enter")doAuth()});
 if(sessionStorage.getItem(AUTH_KEY)==="1"){document.getElementById("authOverlay").style.display="none";boot()}
 
 async function boot(){
-  document.getElementById("toolbar").style.display="flex";
+  document.getElementById("toolbar").style.display="block";
   document.getElementById("tableWrap").style.display="block";
   document.getElementById("pagination").style.display="flex";
   updateClock(); setInterval(updateClock, 3e4);
@@ -129,13 +169,14 @@ async function boot(){
   try {
     const res = await fetch("data.json?t=" + Date.now());
     const json = await res.json();
-    data = json.items.map(d => ({ 
-      ...d, 
-      expected_ts: parseDate(d.expected), 
-      source_ts_num: parseDate(d.source_ts),
-      conf_weight: getConfidenceWeight(d.confidence || (d.domestic && d.domestic.includes('✅') ? '✅实锤' : d.domestic && d.domestic.includes('⚠️') ? '⚠️高度疑似' : d.domestic && d.domestic.includes('❓') ? '❓线索待核验' : ''))
-    }));
+    data = json.items.map(d => ({ ...d, expected_ts: parseDate(d.expected), source_ts_num: parseDate(d.source_ts), conf_weight: getConfidenceWeight(d.confidence || "") }));
   } catch (e) { data = []; }
+  render();
+}
+
+function clearDate() {
+  document.getElementById("startDate").value = "";
+  document.getElementById("endDate").value = "";
   render();
 }
 
@@ -150,37 +191,33 @@ async function manualRefresh() {
 
 function updateClock(){document.getElementById("clockLine").textContent=new Date().toLocaleString("zh-CN",{hour12:false})}
 function parseDate(s){if(!s)return 0;const m=String(s).match(/(\d{4})[-年](\d{1,2})[-月](\d{1,2})/);if(m)return new Date(+m[1],+m[2]-1,+m[3]).getTime();const m2=String(s).match(/(\d{4})[-年](\d{1,2})/);if(m2)return new Date(+m2[1],+m2[2]-1,15).getTime();return 0}
-
-function getConfidenceWeight(conf) {
-  if (!conf) return 0;
-  if (conf.includes("✅")) return 3;
-  if (conf.includes("⚠️")) return 2;
-  if (conf.includes("❓")) return 1;
-  return 0;
-}
+function getConfidenceWeight(conf) { if (conf.includes("✅")) return 3; if (conf.includes("⚠️")) return 2; if (conf.includes("❓")) return 1; return 0; }
 
 function cycleSort(target) {
-  if (sortTarget !== target) {
-    sortTarget = target;
-    sortOrder = 1;
-  } else {
-    sortOrder = (sortOrder + 1) % 3;
-    if (sortOrder === 0) sortTarget = "default";
-  }
+  if (sortTarget !== target) { sortTarget = target; sortOrder = 1; } 
+  else { sortOrder = (sortOrder + 1) % 3; if (sortOrder === 0) sortTarget = "default"; }
   render();
 }
 
 function getSorted(){
-  const cutoffDays=parseInt(document.getElementById("windowSelect").value,10),cutoff=Date.now()-cutoffDays*864e5;
-  let list=data.filter(d=>{
-    if(currentFilter!=="all"&&d.category!==currentFilter)return!1;
-    if(currentPlatform!=="all" && d.platform!==currentPlatform) return!1;
-    if(d.source_ts_num&&d.source_ts_num<cutoff)return!1;
-    return!0
+  const windowDays = 120, limitCutoff = Date.now() - windowDays * 864e5;
+  const startVal = document.getElementById("startDate").value;
+  const endVal = document.getElementById("endDate").value;
+  const customStart = startVal ? new Date(startVal).getTime() : 0;
+  const customEnd = endVal ? new Date(endVal).getTime() + 86399999 : Infinity; 
+
+  let list = data.filter(d => {
+    if (currentFilter !== "all" && d.category !== currentFilter) return false;
+    if (currentPlatform !== "all" && d.platform !== currentPlatform) return false;
+    if (d.source_ts_num && d.source_ts_num < limitCutoff) return false;
+    if (d.source_ts_num < customStart || d.source_ts_num > customEnd) return false;
+    return true;
   });
-  const pinned=list.filter(d=>d.pinned);let rest=list.filter(d=>!d.pinned);
   
-  rest.sort((a,b)=>{
+  const pinned = list.filter(d => d.pinned);
+  let rest = list.filter(d => !d.pinned);
+  
+  rest.sort((a,b) => {
     if (sortTarget === "expected") {
       if (sortOrder === 1) return (a.expected_ts || 0) - (b.expected_ts || 0);
       if (sortOrder === 2) return (b.expected_ts || 0) - (a.expected_ts || 0);
@@ -188,69 +225,141 @@ function getSorted(){
       if (sortOrder === 1) return a.conf_weight - b.conf_weight;
       if (sortOrder === 2) return b.conf_weight - a.conf_weight;
     }
-    return (b.source_ts_num || 0) - (a.source_ts_num || 0); // default
+    return (b.source_ts_num || 0) - (a.source_ts_num || 0);
   });
-  return[...pinned,...rest]
+  return [...pinned, ...rest];
 }
 
 function render(){
-  const sorted=getSorted(),totalPages=Math.max(1,Math.ceil(sorted.length/PAGE_SIZE));
-  if(currentPage>=totalPages)currentPage=totalPages-1;
-  const start=currentPage*PAGE_SIZE,pageItems=sorted.slice(start,start+PAGE_SIZE);
-  const tbody=document.getElementById("tbody");
+  const sorted = getSorted(), totalPages = Math.max(1, Math.ceil(sorted.length / PAGE_SIZE));
+  if (currentPage >= totalPages) currentPage = totalPages - 1;
+  const start = currentPage * PAGE_SIZE, pageItems = sorted.slice(start, start + PAGE_SIZE);
+  const tbody = document.getElementById("tbody");
   
-  tbody.innerHTML=pageItems.length===0?`<tr><td colspan="9" class="empty">暂无数据</td></tr>`:pageItems.map(d=>{
-    const catLabel={game:"游戏",ai:"AI工具",short:"短剧",fin:"金融"}[d.category]||d.category;
-    const platLabel={app_store:"App Store",google:"Google",other:"三方资讯"}[d.platform]||"未知";
+  tbody.innerHTML = pageItems.length === 0 ? `<tr><td colspan="9" class="empty">暂无数据</td></tr>` : pageItems.map(d => {
+    const catLabel = {game:"游戏",ai:"AI工具",short:"短剧",fin:"金融"}[d.category] || d.category;
+    const platLabel = {app_store:"App Store",google:"Google",other:"三方资讯"}[d.platform] || "未知";
     const linkUrl = d.source_url || `https://www.baidu.com/s?wd=${encodeURIComponent(d.name + ' 出海')}`;
-    
-    // 清理国内主体字段中可能存在的旧版标签
-    let cleanDomestic = d.domestic || "—";
-    if (cleanDomestic.includes("✅") || cleanDomestic.includes("⚠️") || cleanDomestic.includes("❓")) {
-      cleanDomestic = cleanDomestic.replace(/✅实锤|⚠️高度疑似|❓线索待核验/g, "").trim();
-    }
-
-    // 置信度颜色
-    let confClass = "";
-    if (d.confidence && d.confidence.includes("✅")) confClass = "conf-confirmed";
-    else if (d.confidence && d.confidence.includes("⚠️")) confClass = "conf-suspect";
-    else if (d.confidence && d.confidence.includes("❓")) confClass = "conf-clue";
-
-    return `<tr class="${d.pinned?"pinned":""}">
+    let confClass = d.confidence && d.confidence.includes("✅") ? "conf-confirmed" : d.confidence && d.confidence.includes("⚠️") ? "conf-suspect" : d.confidence && d.confidence.includes("❓") ? "conf-clue" : "";
+    return `<tr class="${d.pinned ? "pinned" : ""}">
       <td><strong><a href="${linkUrl}" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;">${esc(d.name)}</a></strong></td>
       <td><span class="tag" style="background:#333;color:#fff;">${platLabel}</span></td>
       <td><span class="tag ${d.category}">${catLabel}</span></td>
-      <td>${esc(cleanDomestic)}</td>
-      <td>${esc(d.overseas||"—")}</td>
-      <td>${esc(d.expected_raw||d.expected)}</td>
+      <td>${esc(d.domestic || "—")}</td>
+      <td>${esc(d.overseas || "—")}</td>
+      <td>${esc(d.expected_raw || d.expected)}</td>
       <td>${esc(d.source_ts)}<br><span class="warn">${esc(d.source_label)}</span></td>
       <td><span class="warn">${esc(d.basis)}</span></td>
-      <td class="${confClass}">${esc(d.confidence||"—")}</td>
+      <td class="${confClass}">${esc(d.confidence || "—")}</td>
     </tr>`
   }).join("");
   
-  document.getElementById("pageInfo").textContent=`第 ${currentPage+1} / ${totalPages} 页 · 共 ${sorted.length} 条`;
-  document.getElementById("prevBtn").disabled=currentPage===0;
-  document.getElementById("nextBtn").disabled=currentPage>=totalPages-1;
-  
-  // 更新所有排序图标状态
-  const iconExp = document.getElementById("sortIconExpected");
-  const iconConf = document.getElementById("sortIconConfidence");
-  const defaultIcon = "↺";
-  
-  iconExp.textContent = (sortTarget==="expected") ? (sortOrder===1?"↑":"↓") : defaultIcon;
-  iconExp.className = "sort-indicator" + (sortTarget==="expected"?" active":"");
-  
-  iconConf.textContent = (sortTarget==="confidence") ? (sortOrder===1?"↑":"↓") : defaultIcon;
-  iconConf.className = "sort-indicator" + (sortTarget==="confidence"?" active":"");
-
-  document.getElementById("metaLine").textContent=`当前过滤：${sorted.length} 条`;
+  document.getElementById("pageInfo").textContent = `第 ${currentPage+1} / ${totalPages} 页 · 共 ${sorted.length} 条`;
+  document.getElementById("prevBtn").disabled = currentPage === 0;
+  document.getElementById("nextBtn").disabled = currentPage >= totalPages - 1;
+  const iconExp = document.getElementById("sortIconExpected"), iconConf = document.getElementById("sortIconConfidence"), defaultIcon = "↺";
+  iconExp.textContent = (sortTarget === "expected") ? (sortOrder === 1 ? "↑" : "↓") : defaultIcon;
+  iconExp.className = "sort-indicator" + (sortTarget === "expected" ? " active" : "");
+  iconConf.textContent = (sortTarget === "confidence") ? (sortOrder === 1 ? "↑" : "↓") : defaultIcon;
+  iconConf.className = "sort-indicator" + (sortTarget === "confidence" ? " active" : "");
+  document.getElementById("metaLine").textContent = `当前过滤：${sorted.length} 条`;
 }
 
 function goPage(delta){const sorted=getSorted(),totalPages=Math.max(1,Math.ceil(sorted.length/PAGE_SIZE));currentPage=Math.min(Math.max(0,currentPage+delta),totalPages-1);render()}
 function setFilter(f,btn){currentFilter=f;currentPage=0;document.querySelectorAll("button[data-filter]").forEach(b=>b.classList.remove("active"));btn.classList.add("active");render()}
 function setPlatform(p,btn){currentPlatform=p;currentPage=0;document.querySelectorAll("button[data-platform]").forEach(b=>b.classList.remove("active"));btn.classList.add("active");render()}
 function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+
+// ================= 映射库弹窗逻辑 =================
+function openMappingModal() {
+  document.getElementById("mappingModal").style.display = "flex";
+  // 尝试从 localStorage 恢复 Token
+  const savedToken = localStorage.getItem("gh_token");
+  if(savedToken) document.getElementById("githubToken").value = savedToken;
+  
+  // 提示用户当前的操作会覆盖
+  document.getElementById("mappingText").value = localStorage.getItem("mapping_text") || 
+    "bigo: 欢聚集团 (BIGO)\nfunplus: 趣加 (FunPlus)\nkingsgroup: 莉莉丝游戏\narchosaur: 鹰角网络\nfarlight: 沐瞳科技";
+}
+
+function closeMappingModal() {
+  document.getElementById("mappingModal").style.display = "none";
+}
+
+async function saveMappingToGithub() {
+  const text = document.getElementById("mappingText").value;
+  const token = document.getElementById("githubToken").value.trim();
+  const btn = document.getElementById("saveMappingBtn");
+
+  if (!text.trim()) return alert("映射库不能为空");
+  
+  // 将行文本解析为 JSON
+  const dict = {};
+  text.split("\n").forEach(line => {
+    const parts = line.split(":");
+    if (parts.length >= 2) {
+      dict[parts[0].trim()] = parts.slice(1).join(":").trim();
+    }
+  });
+
+  if (!token) {
+    // 如果没有 Token，降级为本地保存
+    localStorage.setItem("mapping_text", text);
+    alert("✅ 已保存到本地浏览器！\n\n（如需让云端爬虫生效，请填入 GitHub Token 后再次保存）");
+    closeMappingModal();
+    return;
+  }
+
+  localStorage.setItem("gh_token", token);
+  localStorage.setItem("mapping_text", text);
+
+  btn.disabled = true;
+  btn.innerText = "正在同步...";
+
+  try {
+    // 自动识别当前仓库 (格式: 用户名.github.io/仓库名)
+    const repoName = window.location.pathname.split('/')[1] || "-"; 
+    const owner = window.location.hostname.split('.')[0];
+    const url = `https://api.github.com/repos/${owner}/${repoName}/contents/mapping.json`;
+
+    // 1. 先尝试获取当前文件的 sha（如果存在的话）
+    let sha = null;
+    const getRes = await fetch(url, { headers: { "Authorization": `token ${token}` } });
+    if (getRes.ok) {
+      const getData = await getRes.json();
+      sha = getData.sha;
+    }
+
+    // 2. 提交新文件
+    const content = btoa(unescape(encodeURIComponent(JSON.stringify(dict, null, 2))));
+    const putRes = await fetch(url, {
+      method: "PUT",
+      headers: {
+        "Authorization": `token ${token}`,
+        "Accept": "application/vnd.github.v3+json",
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        message: "更新前端映射库",
+        content: content,
+        sha: sha // 如果有就传，没有就是新建
+      })
+    });
+
+    if (putRes.ok) {
+      alert("✅ 映射库已成功同步到 GitHub 仓库！\n\n下次运行 Actions 抓取时将自动生效。");
+      closeMappingModal();
+    } else {
+      const err = await putRes.json();
+      alert(`❌ 同步失败: ${err.message}\n请确认 Token 是否有 repo 权限，以及仓库名是否正确。`);
+    }
+  } catch (e) {
+    alert(`❌ 网络错误: ${e.message}`);
+  } finally {
+    btn.disabled = false;
+    btn.innerText = "保存并同步";
+  }
+}
 </script>
 </body>
 </html>
