@@ -48,11 +48,9 @@
   .auth-card button{width:100%;padding:10px;background:var(--accent);color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer}
   .auth-err{color:#e06666;font-size:12px;margin-top:8px;min-height:16px}
   
-  /* 按钮与弹窗 */
   #refreshBtn { background: var(--accent); color: #fff; border: none; padding: 7px 14px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 500; transition: 0.2s; }
   #refreshBtn:hover { filter: brightness(1.1); }
   #refreshBtn:disabled { opacity: 0.7; cursor: not-allowed; }
-  
   .btn-settings { background: #333; color: #fff; border: none; padding: 7px 14px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 500; }
   .btn-settings:hover { background: #444; }
 
@@ -88,16 +86,13 @@
   </div>
 </header>
 
-<!-- 映射库配置弹窗 -->
 <div class="modal-overlay" id="mappingModal">
   <div class="modal-content">
     <h2>编辑人工映射库</h2>
     <p>格式：<strong>海外壳英文特征 : 国内真实公司名</strong>（每行一条）</p>
     <textarea id="mappingText" placeholder="BIGO: 欢聚集团&#10;FunPlus: 趣加"></textarea>
-    
     <p style="color:var(--warn);">⚠️ 首次保存需提供 GitHub Token（拥有 repo 权限），Token 只保存在你本地浏览器。</p>
     <input type="password" id="githubToken" placeholder="输入 GitHub Token (如 ghp_xxx)">
-    
     <div class="modal-actions">
       <button class="btn-cancel" onclick="closeMappingModal()">取消</button>
       <button class="btn-save" onclick="saveMappingToGithub()" id="saveMappingBtn">保存并同步</button>
@@ -122,11 +117,14 @@
     <button data-filter="short" onclick="setFilter('short',this)">短剧</button>
     <button data-filter="fin" onclick="setFilter('fin',this)">金融</button>
     
-    <span style="margin-left:20px;">时间筛选：</span>
-    <input type="date" id="startDate" onchange="render()" title="起始信息源时间">
+    <!-- 增加快捷日期筛选按钮 -->
+    <span style="margin-left:20px;">信息源时间：</span>
+    <input type="date" id="startDate" onchange="render()">
     <span style="margin:0 5px;color:var(--muted);">至</span>
-    <input type="date" id="endDate" onchange="render()" title="结束信息源时间">
-    <button onclick="clearDate()" style="padding:5px 10px;font-size:12px;">清除日期</button>
+    <input type="date" id="endDate" onchange="render()">
+    <button onclick="setDateRange('today')" style="padding:5px 10px;font-size:12px;">今天</button>
+    <button onclick="setDateRange('yesterday')" style="padding:5px 10px;font-size:12px;">昨天</button>
+    <button onclick="clearDate()" style="padding:5px 10px;font-size:12px;">全部日期</button>
   </div>
 </div>
 
@@ -174,9 +172,33 @@ async function boot(){
   render();
 }
 
+function setDateRange(type) {
+  const format = (d) => {
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  };
+  const today = new Date();
+  if (type === 'today') {
+    const str = format(today);
+    document.getElementById("startDate").value = str;
+    document.getElementById("endDate").value = str;
+  } else if (type === 'yesterday') {
+    const y = new Date(today);
+    y.setDate(y.getDate() - 1);
+    const str = format(y);
+    document.getElementById("startDate").value = str;
+    document.getElementById("endDate").value = str;
+  }
+  currentPage = 0;
+  render();
+}
+
 function clearDate() {
   document.getElementById("startDate").value = "";
   document.getElementById("endDate").value = "";
+  currentPage = 0;
   render();
 }
 
@@ -200,17 +222,22 @@ function cycleSort(target) {
 }
 
 function getSorted(){
-  const windowDays = 120, limitCutoff = Date.now() - windowDays * 864e5;
+  const limitCutoff = Date.now() - 120 * 864e5;
   const startVal = document.getElementById("startDate").value;
   const endVal = document.getElementById("endDate").value;
-  const customStart = startVal ? new Date(startVal).getTime() : 0;
-  const customEnd = endVal ? new Date(endVal).getTime() + 86399999 : Infinity; 
+  
+  // 将日期字符串转换为时间戳
+  const customStart = startVal ? new Date(startVal + 'T00:00:00').getTime() : 0;
+  const customEnd = endVal ? new Date(endVal + 'T23:59:59').getTime() : Infinity; 
 
   let list = data.filter(d => {
     if (currentFilter !== "all" && d.category !== currentFilter) return false;
     if (currentPlatform !== "all" && d.platform !== currentPlatform) return false;
     if (d.source_ts_num && d.source_ts_num < limitCutoff) return false;
+    
+    // 根据前端选择的时间区间进行筛选
     if (d.source_ts_num < customStart || d.source_ts_num > customEnd) return false;
+    
     return true;
   });
   
@@ -270,95 +297,35 @@ function setFilter(f,btn){currentFilter=f;currentPage=0;document.querySelectorAl
 function setPlatform(p,btn){currentPlatform=p;currentPage=0;document.querySelectorAll("button[data-platform]").forEach(b=>b.classList.remove("active"));btn.classList.add("active");render()}
 function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 
-// ================= 映射库弹窗逻辑 =================
 function openMappingModal() {
   document.getElementById("mappingModal").style.display = "flex";
-  // 尝试从 localStorage 恢复 Token
   const savedToken = localStorage.getItem("gh_token");
   if(savedToken) document.getElementById("githubToken").value = savedToken;
-  
-  // 提示用户当前的操作会覆盖
-  document.getElementById("mappingText").value = localStorage.getItem("mapping_text") || 
-    "bigo: 欢聚集团 (BIGO)\nfunplus: 趣加 (FunPlus)\nkingsgroup: 莉莉丝游戏\narchosaur: 鹰角网络\nfarlight: 沐瞳科技";
+  document.getElementById("mappingText").value = localStorage.getItem("mapping_text") || "bigo: 欢聚集团 (BIGO)\nfunplus: 趣加 (FunPlus)\narchosaur: 鹰角网络";
 }
-
-function closeMappingModal() {
-  document.getElementById("mappingModal").style.display = "none";
-}
+function closeMappingModal() { document.getElementById("mappingModal").style.display = "none"; }
 
 async function saveMappingToGithub() {
-  const text = document.getElementById("mappingText").value;
-  const token = document.getElementById("githubToken").value.trim();
-  const btn = document.getElementById("saveMappingBtn");
-
+  const text = document.getElementById("mappingText").value, token = document.getElementById("githubToken").value.trim(), btn = document.getElementById("saveMappingBtn");
   if (!text.trim()) return alert("映射库不能为空");
-  
-  // 将行文本解析为 JSON
   const dict = {};
-  text.split("\n").forEach(line => {
-    const parts = line.split(":");
-    if (parts.length >= 2) {
-      dict[parts[0].trim()] = parts.slice(1).join(":").trim();
-    }
-  });
-
-  if (!token) {
-    // 如果没有 Token，降级为本地保存
-    localStorage.setItem("mapping_text", text);
-    alert("✅ 已保存到本地浏览器！\n\n（如需让云端爬虫生效，请填入 GitHub Token 后再次保存）");
-    closeMappingModal();
-    return;
-  }
-
-  localStorage.setItem("gh_token", token);
-  localStorage.setItem("mapping_text", text);
-
-  btn.disabled = true;
-  btn.innerText = "正在同步...";
-
+  text.split("\n").forEach(line => { const parts = line.split(":"); if (parts.length >= 2) dict[parts[0].trim()] = parts.slice(1).join(":").trim(); });
+  if (!token) { localStorage.setItem("mapping_text", text); alert("✅ 已保存到本地浏览器！"); closeMappingModal(); return; }
+  localStorage.setItem("gh_token", token); localStorage.setItem("mapping_text", text);
+  btn.disabled = true; btn.innerText = "正在同步...";
   try {
-    // 自动识别当前仓库 (格式: 用户名.github.io/仓库名)
-    const repoName = window.location.pathname.split('/')[1] || "-"; 
-    const owner = window.location.hostname.split('.')[0];
+    const repoName = window.location.pathname.split('/')[1] || "-", owner = window.location.hostname.split('.')[0];
     const url = `https://api.github.com/repos/${owner}/${repoName}/contents/mapping.json`;
-
-    // 1. 先尝试获取当前文件的 sha（如果存在的话）
     let sha = null;
     const getRes = await fetch(url, { headers: { "Authorization": `token ${token}` } });
-    if (getRes.ok) {
-      const getData = await getRes.json();
-      sha = getData.sha;
-    }
-
-    // 2. 提交新文件
-    const content = btoa(unescape(encodeURIComponent(JSON.stringify(dict, null, 2))));
+    if (getRes.ok) sha = (await getRes.json()).sha;
     const putRes = await fetch(url, {
-      method: "PUT",
-      headers: {
-        "Authorization": `token ${token}`,
-        "Accept": "application/vnd.github.v3+json",
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        message: "更新前端映射库",
-        content: content,
-        sha: sha // 如果有就传，没有就是新建
-      })
+      method: "PUT", headers: { "Authorization": `token ${token}`, "Accept": "application/vnd.github.v3+json", "Content-Type": "application/json" },
+      body: JSON.stringify({ message: "更新前端映射库", content: btoa(unescape(encodeURIComponent(JSON.stringify(dict, null, 2)))), sha: sha })
     });
-
-    if (putRes.ok) {
-      alert("✅ 映射库已成功同步到 GitHub 仓库！\n\n下次运行 Actions 抓取时将自动生效。");
-      closeMappingModal();
-    } else {
-      const err = await putRes.json();
-      alert(`❌ 同步失败: ${err.message}\n请确认 Token 是否有 repo 权限，以及仓库名是否正确。`);
-    }
-  } catch (e) {
-    alert(`❌ 网络错误: ${e.message}`);
-  } finally {
-    btn.disabled = false;
-    btn.innerText = "保存并同步";
-  }
+    if (putRes.ok) { alert("✅ 同步成功！下次运行 Actions 时生效。"); closeMappingModal(); }
+    else { alert(`❌ 同步失败`); }
+  } catch (e) { alert(`❌ 网络错误`); } finally { btn.disabled = false; btn.innerText = "保存并同步"; }
 }
 </script>
 </body>
