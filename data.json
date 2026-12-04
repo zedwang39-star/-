@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T03:31:40.437439Z",
+  "updated_at": "2026-12-04T04:13:13.567897Z",
   "items": [
     {
       "name": "“猫咪游戏专业户”来中国踢馆：上线抖音微信小游戏，月收入破5000万！",
@@ -2442,6 +2442,70 @@
       "source_label": "Google Play 中国台湾",
       "source_url": "https://play.google.com/store/apps/details?id=pt.segsocial.mobile.segurancasocial&hl=en&gl=tw",
       "basis": "P1 官网含+86联系方式",
+      "contact": "—",
+      "pinned": false
+    },
+    {
+      "name": "Richart Life",
+      "platform": "google",
+      "category": "utilities",
+      "domestic": "Taishin International Bank(运营壳)",
+      "confidence": "⚠️高度疑似",
+      "overseas": "中国台湾 Google Play (原: Taishin International Bank)",
+      "expected": "预约中",
+      "expected_raw": "Jan 9, 2017",
+      "source_ts": "2026-12-04",
+      "source_label": "Google Play 中国台湾",
+      "source_url": "https://play.google.com/store/apps/details?id=tw.com.taishinbank.ccapp&hl=en&gl=tw",
+      "basis": "P1 官网含+86联系方式",
+      "contact": "—",
+      "pinned": false
+    },
+    {
+      "name": "Shop: Track, Pay, Discover",
+      "platform": "google",
+      "category": "utilities",
+      "domestic": "Shopify Inc.(运营壳)",
+      "confidence": "⚠️高度疑似",
+      "overseas": "沙特 Google Play (原: Shopify Inc.)",
+      "expected": "预约中",
+      "expected_raw": "Oct 8, 2019",
+      "source_ts": "2026-12-04",
+      "source_label": "Google Play 沙特",
+      "source_url": "https://play.google.com/store/apps/details?id=com.shopify.arrive&hl=en&gl=sa",
+      "basis": "P1 官网含+86联系方式",
+      "contact": "—",
+      "pinned": false
+    },
+    {
+      "name": "Utility Log: Secure Bill",
+      "platform": "google",
+      "category": "utilities",
+      "domestic": "blacklun(运营壳)",
+      "confidence": "⚠️高度疑似",
+      "overseas": "印尼 Google Play (原: blacklun)",
+      "expected": "预约中",
+      "expected_raw": "Mar 31, 2026",
+      "source_ts": "2026-12-04",
+      "source_label": "Google Play 印尼",
+      "source_url": "https://play.google.com/store/apps/details?id=com.ks.utility_log&hl=en&gl=id",
+      "basis": "P1 官网含+86联系方式",
+      "contact": "—",
+      "pinned": false
+    },
+    {
+      "name": "Crossfire: Legends",
+      "platform": "google",
+      "category": "game",
+      "domestic": "自然选择（深圳）智能有限公司",
+      "confidence": "✅实锤",
+      "overseas": "菲律宾 Google Play (原: Level Infinite)",
+      "expected": "预约中",
+      "expected_raw": "Dec 9, 2025",
+      "source_ts": "2026-12-04",
+      "source_label": "Google Play 菲律宾",
+      "source_url": "https://play.google.com/store/apps/details?id=com.tencent.stc.cfl&hl=en&gl=ph",
+      "basis": "P1 命中人工映射库 (eve)",
       "contact": "—",
       "pinned": false
     }
