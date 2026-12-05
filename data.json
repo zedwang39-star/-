@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05T02:49:14.279018Z",
+  "updated_at": "2026-12-05T03:53:51.610942Z",
   "items": [
     {
       "name": "“猫咪游戏专业户”来中国踢馆：上线抖音微信小游戏，月收入破5000万！",
@@ -2506,6 +2506,70 @@
       "source_label": "Google Play 菲律宾",
       "source_url": "https://play.google.com/store/apps/details?id=com.tencent.stc.cfl&hl=en&gl=ph",
       "basis": "P1 命中人工映射库 (eve)",
+      "contact": "—",
+      "pinned": false
+    },
+    {
+      "name": "GameWard – Earn Rewards",
+      "platform": "google",
+      "category": "game",
+      "domestic": "Flow Group AB(运营壳)",
+      "confidence": "⚠️高度疑似",
+      "overseas": "美国 Google Play (原: Flow Group AB)",
+      "expected": "预约中",
+      "expected_raw": "Jan 7, 2026",
+      "source_ts": "2026-12-05",
+      "source_label": "Google Play 美国",
+      "source_url": "https://play.google.com/store/apps/details?id=com.flowgroup.gameward&hl=en&gl=us",
+      "basis": "P1 版权含国内公司特征",
+      "contact": "—",
+      "pinned": false
+    },
+    {
+      "name": "Reigns",
+      "platform": "google",
+      "category": "game",
+      "domestic": "疑似国内团队(DevolverDigital)",
+      "confidence": "❓线索待核验",
+      "overseas": "韩国 Google Play (原: DevolverDigital)",
+      "expected": "预约中",
+      "expected_raw": "Aug 10, 2016",
+      "source_ts": "2026-12-05",
+      "source_label": "Google Play 韩国",
+      "source_url": "https://play.google.com/store/apps/details?id=com.devolver.reigns&hl=en&gl=kr",
+      "basis": "P1 名称含城市/后缀",
+      "contact": "—",
+      "pinned": false
+    },
+    {
+      "name": "Evil Awakening II : Erebus",
+      "platform": "google",
+      "category": "game",
+      "domestic": "疑似国内团队(Game Hollywood Hong Kong Limited)",
+      "confidence": "❓线索待核验",
+      "overseas": "中国香港 Google Play (原: Game Hollywood Hong Kong Limited)",
+      "expected": "预约中",
+      "expected_raw": "Jul 24, 2023",
+      "source_ts": "2026-12-05",
+      "source_label": "Google Play 中国香港",
+      "source_url": "https://play.google.com/store/apps/details?id=com.gamehollywood.ea2&hl=en&gl=hk",
+      "basis": "P1 名称含城市/后缀",
+      "contact": "—",
+      "pinned": false
+    },
+    {
+      "name": "Destiny Hero: Black Myth RPG",
+      "platform": "google",
+      "category": "lifestyle",
+      "domestic": "PlayDrive Games(运营壳)",
+      "confidence": "⚠️高度疑似",
+      "overseas": "泰国 Google Play (原: PlayDrive Games)",
+      "expected": "预约中",
+      "expected_raw": "Aug 11, 2026",
+      "source_ts": "2026-12-05",
+      "source_label": "Google Play 泰国",
+      "source_url": "https://play.google.com/store/apps/details?id=com.playdrive.destined.gp&hl=en&gl=th",
+      "basis": "P1 官网含+86联系方式",
       "contact": "—",
       "pinned": false
     }
