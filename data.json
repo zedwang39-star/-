@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T02:47:28.778778Z",
+  "updated_at": "2026-12-08T03:55:15.323566Z",
   "items": [
     {
       "name": "“猫咪游戏专业户”来中国踢馆：上线抖音微信小游戏，月收入破5000万！",
@@ -2810,6 +2810,70 @@
       "source_label": "Google Play 菲律宾",
       "source_url": "https://play.google.com/store/apps/details?id=io.mysocial.creators&hl=en&gl=ph",
       "basis": "P1 官网含+86联系方式",
+      "contact": "—",
+      "pinned": false
+    },
+    {
+      "name": "OnePay – Mobile Banking",
+      "platform": "google",
+      "category": "utilities",
+      "domestic": "ONE Finance, Inc.(运营壳)",
+      "confidence": "⚠️高度疑似",
+      "overseas": "美国 Google Play (原: ONE Finance, Inc.)",
+      "expected": "预约中",
+      "expected_raw": "Jul 23, 2020",
+      "source_ts": "2026-12-08",
+      "source_label": "Google Play 美国",
+      "source_url": "https://play.google.com/store/apps/details?id=com.onefinance.one&hl=en&gl=us",
+      "basis": "P1 官网含+86联系方式",
+      "contact": "—",
+      "pinned": false
+    },
+    {
+      "name": "Groww Stocks, Mutual Fund, IPO",
+      "platform": "google",
+      "category": "lifestyle",
+      "domestic": "Billionbrains Garage Ventures Limited(运营壳)",
+      "confidence": "⚠️高度疑似",
+      "overseas": "沙特 Google Play (原: Billionbrains Garage Ventures Limited)",
+      "expected": "预约中",
+      "expected_raw": "Jan 7, 2018",
+      "source_ts": "2026-12-08",
+      "source_label": "Google Play 沙特",
+      "source_url": "https://play.google.com/store/apps/details?id=com.nextbillion.groww&hl=en&gl=sa",
+      "basis": "P1 版权含国内公司特征",
+      "contact": "—",
+      "pinned": false
+    },
+    {
+      "name": "Muzz: Muslim Marriage App",
+      "platform": "google",
+      "category": "lifestyle",
+      "domestic": "Muzz(运营壳)",
+      "confidence": "⚠️高度疑似",
+      "overseas": "沙特 Google Play (原: Muzz)",
+      "expected": "预约中",
+      "expected_raw": "Apr 10, 2015",
+      "source_ts": "2026-12-08",
+      "source_label": "Google Play 沙特",
+      "source_url": "https://play.google.com/store/apps/details?id=com.muzmatch.muzmatchapp&hl=en&gl=sa",
+      "basis": "P1 版权含国内公司特征",
+      "contact": "—",
+      "pinned": false
+    },
+    {
+      "name": "Attendy - Attendance register",
+      "platform": "google",
+      "category": "lifestyle",
+      "domestic": "自然选择（深圳）智能有限公司",
+      "confidence": "✅实锤",
+      "overseas": "沙特 Google Play (原: Cleverapp)",
+      "expected": "预约中",
+      "expected_raw": "Jan 1, 2021",
+      "source_ts": "2026-12-08",
+      "source_label": "Google Play 沙特",
+      "source_url": "https://play.google.com/store/apps/details?id=fr.gym.mattnissartdevelopment.attendanceApp&hl=en&gl=sa",
+      "basis": "P1 命中人工映射库 (eve)",
       "contact": "—",
       "pinned": false
     }
