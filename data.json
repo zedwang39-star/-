@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T02:52:23.197438Z",
+  "updated_at": "2026-12-10T03:28:54.701986Z",
   "items": [
     {
       "name": "“猫咪游戏专业户”来中国踢馆：上线抖音微信小游戏，月收入破5000万！",
@@ -2970,6 +2970,36 @@
       "source_label": "Google Play 中国台湾",
       "source_url": "https://play.google.com/store/apps/details?id=com.wjcsasia.android&hl=en&gl=tw",
       "basis": "P1 名称含城市/后缀",
+      "contact": "—",
+      "pinned": false
+    },
+    {
+      "name": "Roblox AI创作工具Build全球发布！成本骤降90%，已制作30万款游戏",
+      "platform": "other",
+      "category": "game",
+      "domestic": "海外/全球",
+      "overseas": "全球",
+      "expected": "已发布/预约中",
+      "expected_raw": "资讯",
+      "source_ts": "2026-12-10",
+      "source_label": "GameLook 新游",
+      "source_url": "http://www.gamelook.com.cn/2026/12/608380/",
+      "basis": "P1 三方资讯新品",
+      "contact": "—",
+      "pinned": false
+    },
+    {
+      "name": "游戏发布10天见光死！前暴雪首席创意官工作室Bonfire倒闭：烧光8000万美",
+      "platform": "other",
+      "category": "game",
+      "domestic": "海外/全球",
+      "overseas": "全球",
+      "expected": "已发布/预约中",
+      "expected_raw": "资讯",
+      "source_ts": "2026-12-10",
+      "source_label": "GameLook 新游",
+      "source_url": "http://www.gamelook.com.cn/2026/12/608370/",
+      "basis": "P1 三方资讯新品",
       "contact": "—",
       "pinned": false
     }
