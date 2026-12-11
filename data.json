@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T02:49:27.664353Z",
+  "updated_at": "2026-12-11T03:24:07.589759Z",
   "items": [
     {
       "name": "“猫咪游戏专业户”来中国踢馆：上线抖音微信小游戏，月收入破5000万！",
@@ -2981,7 +2981,7 @@
       "overseas": "全球",
       "expected": "已发布/预约中",
       "expected_raw": "资讯",
-      "source_ts": "2026-12-10",
+      "source_ts": "2026-12-11",
       "source_label": "GameLook 新游",
       "source_url": "http://www.gamelook.com.cn/2026/12/608380/",
       "basis": "P1 三方资讯新品",
@@ -2996,7 +2996,7 @@
       "overseas": "全球",
       "expected": "已发布/预约中",
       "expected_raw": "资讯",
-      "source_ts": "2026-12-10",
+      "source_ts": "2026-12-11",
       "source_label": "GameLook 新游",
       "source_url": "http://www.gamelook.com.cn/2026/12/608370/",
       "basis": "P1 三方资讯新品",
@@ -3016,6 +3016,36 @@
       "source_label": "Google Play 美国",
       "source_url": "https://play.google.com/store/apps/details?id=trophy.hunter.hunting.games.sniper.shooting&hl=en&gl=us",
       "basis": "P1 名称含城市/后缀",
+      "contact": "—",
+      "pinned": false
+    },
+    {
+      "name": "RTS游戏还没死？数据分析：《战争黎明4》上线首周收入破1.6亿元",
+      "platform": "other",
+      "category": "game",
+      "domestic": "海外/全球",
+      "overseas": "全球",
+      "expected": "已发布/预约中",
+      "expected_raw": "资讯",
+      "source_ts": "2026-12-11",
+      "source_label": "GameLook 新游",
+      "source_url": "http://www.gamelook.com.cn/2026/12/608440/",
+      "basis": "P1 三方资讯新品",
+      "contact": "—",
+      "pinned": false
+    },
+    {
+      "name": "新游戏上线，为何越来越多中国厂商把Twitch 写进出海发行清单？",
+      "platform": "other",
+      "category": "game",
+      "domestic": "海外/全球",
+      "overseas": "全球",
+      "expected": "已发布/预约中",
+      "expected_raw": "资讯",
+      "source_ts": "2026-12-11",
+      "source_label": "GameLook 新游",
+      "source_url": "http://www.gamelook.com.cn/2026/12/608511/",
+      "basis": "P1 三方资讯新品",
       "contact": "—",
       "pinned": false
     }
