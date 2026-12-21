@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T02:12:45.198602Z",
+  "updated_at": "2026-12-21T02:43:58.734210Z",
   "items": [
     {
       "name": "“猫咪游戏专业户”来中国踢馆：上线抖音微信小游戏，月收入破5000万！",
@@ -4182,6 +4182,21 @@
       "source_label": "Google Play 越南",
       "source_url": "https://play.google.com/store/apps/details?id=com.tunupgames.aos.rebirth&hl=en&gl=vn",
       "basis": "P1 名称含城市/后缀",
+      "contact": "—",
+      "pinned": false
+    },
+    {
+      "name": "莉莉丝创始人带队开发AI原生游戏，员工用AIDemo获立项、一年后游戏上线",
+      "platform": "other",
+      "category": "game",
+      "domestic": "海外/全球",
+      "overseas": "全球",
+      "expected": "已发布/预约中",
+      "expected_raw": "资讯",
+      "source_ts": "2026-12-21",
+      "source_label": "GameLook 新游",
+      "source_url": "http://www.gamelook.com.cn/2026/12/609070/",
+      "basis": "P1 三方资讯新品",
       "contact": "—",
       "pinned": false
     }
