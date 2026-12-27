@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T02:33:53.146528Z",
+  "updated_at": "2026-12-27T03:40:45.911224Z",
   "items": [
     {
       "name": "“猫咪游戏专业户”来中国踢馆：上线抖音微信小游戏，月收入破5000万！",
@@ -4692,6 +4692,22 @@
       "source_ts": "2026-12-26",
       "source_label": "Google Play 沙特",
       "source_url": "https://play.google.com/store/apps/details?id=com.gco.gamecashouts&hl=en&gl=sa",
+      "basis": "P1 名称含城市/后缀",
+      "contact": "—",
+      "pinned": false
+    },
+    {
+      "name": "Eternal Sword Pact: Ghostbound",
+      "platform": "google",
+      "category": "game",
+      "domestic": "疑似国内团队(Leniu Technology Co., Limited)",
+      "confidence": "❓线索待核验",
+      "overseas": "马来西亚 Google Play (原: Leniu Technology Co., Limited)",
+      "expected": "预约中",
+      "expected_raw": "Dec 17, 2025",
+      "source_ts": "2026-12-27",
+      "source_label": "Google Play 马来西亚",
+      "source_url": "https://play.google.com/store/apps/details?id=com.mten.tgp&hl=en&gl=my",
       "basis": "P1 名称含城市/后缀",
       "contact": "—",
       "pinned": false
