@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T08:58:31.183262Z",
+  "updated_at": "2026-12-28T10:41:50.966318Z",
   "items": [
     {
       "name": "“猫咪游戏专业户”来中国踢馆：上线抖音微信小游戏，月收入破5000万！",
@@ -4709,6 +4709,70 @@
       "source_label": "Google Play 马来西亚",
       "source_url": "https://play.google.com/store/apps/details?id=com.mten.tgp&hl=en&gl=my",
       "basis": "P1 名称含城市/后缀",
+      "contact": "—",
+      "pinned": false
+    },
+    {
+      "name": "Voor Social",
+      "platform": "google",
+      "category": "social",
+      "domestic": "Voor Social(运营壳)",
+      "confidence": "⚠️高度疑似",
+      "overseas": "美国 Google Play (原: Voor Social)",
+      "expected": "预约中",
+      "expected_raw": "Jun 18, 2026",
+      "source_ts": "2026-12-28",
+      "source_label": "Google Play 美国",
+      "source_url": "https://play.google.com/store/apps/details?id=com.voorsocial.app&hl=en&gl=us",
+      "basis": "P1 版权含国内公司特征",
+      "contact": "—",
+      "pinned": false
+    },
+    {
+      "name": "SS-Utilities",
+      "platform": "google",
+      "category": "utilities",
+      "domestic": "SmartSort(运营壳)",
+      "confidence": "⚠️高度疑似",
+      "overseas": "沙特 Google Play (原: SmartSort)",
+      "expected": "预约中",
+      "expected_raw": "Sep 5, 2025",
+      "source_ts": "2026-12-28",
+      "source_label": "Google Play 沙特",
+      "source_url": "https://play.google.com/store/apps/details?id=com.smartsort.utilities&hl=en&gl=sa",
+      "basis": "P1 官网含+86联系方式",
+      "contact": "—",
+      "pinned": false
+    },
+    {
+      "name": "Prelys Partenaire 2.0",
+      "platform": "google",
+      "category": "lifestyle",
+      "domestic": "自然选择（深圳）智能有限公司",
+      "confidence": "✅实锤",
+      "overseas": "越南 Google Play (原: Prelys Développement)",
+      "expected": "预约中",
+      "expected_raw": "May 13, 2019",
+      "source_ts": "2026-12-28",
+      "source_label": "Google Play 越南",
+      "source_url": "https://play.google.com/store/apps/details?id=com.prelys_courtage.partenaire&hl=en&gl=vn",
+      "basis": "P1 命中人工映射库 (elys)",
+      "contact": "—",
+      "pinned": false
+    },
+    {
+      "name": "Hustle PH",
+      "platform": "google",
+      "category": "lifestyle",
+      "domestic": "Agile Data Solutions Inc. - Hustle PH(运营壳)",
+      "confidence": "⚠️高度疑似",
+      "overseas": "菲律宾 Google Play (原: Agile Data Solutions Inc. - Hustle PH)",
+      "expected": "预约中",
+      "expected_raw": "Feb 14, 2023",
+      "source_ts": "2026-12-28",
+      "source_label": "Google Play 菲律宾",
+      "source_url": "https://play.google.com/store/apps/details?id=com.hustleph.hustleph&hl=en&gl=ph",
+      "basis": "P1 官网含+86联系方式",
       "contact": "—",
       "pinned": false
     }
