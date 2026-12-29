@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T08:55:08.090554Z",
+  "updated_at": "2026-12-29T10:18:52.101853Z",
   "items": [
     {
       "name": "“猫咪游戏专业户”来中国踢馆：上线抖音微信小游戏，月收入破5000万！",
@@ -4772,6 +4772,38 @@
       "source_ts": "2026-12-28",
       "source_label": "Google Play 菲律宾",
       "source_url": "https://play.google.com/store/apps/details?id=com.hustleph.hustleph&hl=en&gl=ph",
+      "basis": "P1 官网含+86联系方式",
+      "contact": "—",
+      "pinned": false
+    },
+    {
+      "name": "凱基銀行",
+      "platform": "google",
+      "category": "utilities",
+      "domestic": "KGI Bank(运营壳)",
+      "confidence": "⚠️高度疑似",
+      "overseas": "中国台湾 Google Play (原: KGI Bank)",
+      "expected": "预约中",
+      "expected_raw": "Jun 24, 2022",
+      "source_ts": "2026-12-29",
+      "source_label": "Google Play 中国台湾",
+      "source_url": "https://play.google.com/store/apps/details?id=com.kgib.maib.prod&hl=en&gl=tw",
+      "basis": "P1 官网含+86联系方式",
+      "contact": "—",
+      "pinned": false
+    },
+    {
+      "name": "wiset รวมบริการผู้ลงทุนจาก SET",
+      "platform": "google",
+      "category": "utilities",
+      "domestic": "The Stock Exchange of Thailand(运营壳)",
+      "confidence": "⚠️高度疑似",
+      "overseas": "泰国 Google Play (原: The Stock Exchange of Thailand)",
+      "expected": "预约中",
+      "expected_raw": "Jan 5, 2026",
+      "source_ts": "2026-12-29",
+      "source_label": "Google Play 泰国",
+      "source_url": "https://play.google.com/store/apps/details?id=th.or.set.application.wiset&hl=en&gl=th",
       "basis": "P1 官网含+86联系方式",
       "contact": "—",
       "pinned": false
