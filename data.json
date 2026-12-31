@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T08:43:57.078092Z",
+  "updated_at": "2026-12-31T10:01:32.913474Z",
   "items": [
     {
       "name": "“猫咪游戏专业户”来中国踢馆：上线抖音微信小游戏，月收入破5000万！",
@@ -4804,6 +4804,54 @@
       "source_ts": "2026-12-29",
       "source_label": "Google Play 泰国",
       "source_url": "https://play.google.com/store/apps/details?id=th.or.set.application.wiset&hl=en&gl=th",
+      "basis": "P1 官网含+86联系方式",
+      "contact": "—",
+      "pinned": false
+    },
+    {
+      "name": "PR Mobile",
+      "platform": "google",
+      "category": "social",
+      "domestic": "自然选择（深圳）智能有限公司",
+      "confidence": "✅实锤",
+      "overseas": "美国 Google Play (原: Osman GÜLSEVER)",
+      "expected": "预约中",
+      "expected_raw": "Apr 22, 2022",
+      "source_ts": "2026-12-31",
+      "source_label": "Google Play 美国",
+      "source_url": "https://play.google.com/store/apps/details?id=com.pediatrirutinleri.pediatrirutinmobil&hl=en&gl=us",
+      "basis": "P1 命中人工映射库 (eve)",
+      "contact": "—",
+      "pinned": false
+    },
+    {
+      "name": "Caffeinated Checkbook",
+      "platform": "google",
+      "category": "utilities",
+      "domestic": "Caffeinated Softworks LLC(运营壳)",
+      "confidence": "⚠️高度疑似",
+      "overseas": "韩国 Google Play (原: Caffeinated Softworks LLC)",
+      "expected": "预约中",
+      "expected_raw": "Mar 24, 2026",
+      "source_ts": "2026-12-31",
+      "source_label": "Google Play 韩国",
+      "source_url": "https://play.google.com/store/apps/details?id=com.caffeinatedsoftworks.checkbook&hl=en&gl=kr",
+      "basis": "P1 官网含+86联系方式",
+      "contact": "—",
+      "pinned": false
+    },
+    {
+      "name": "PredComp - Football Predictor",
+      "platform": "google",
+      "category": "social",
+      "domestic": "Melih Yıldız(运营壳)",
+      "confidence": "⚠️高度疑似",
+      "overseas": "韩国 Google Play (原: Melih Yıldız)",
+      "expected": "预约中",
+      "expected_raw": "Feb 22, 2026",
+      "source_ts": "2026-12-31",
+      "source_label": "Google Play 韩国",
+      "source_url": "https://play.google.com/store/apps/details?id=com.melihyildiz.scorepredict&hl=en&gl=kr",
       "basis": "P1 官网含+86联系方式",
       "contact": "—",
       "pinned": false
