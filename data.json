@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T08:59:04.364566Z",
+  "updated_at": "2027-01-01T10:34:46.361224Z",
   "items": [
     {
       "name": "“猫咪游戏专业户”来中国踢馆：上线抖音微信小游戏，月收入破5000万！",
@@ -4852,6 +4852,54 @@
       "source_ts": "2026-12-31",
       "source_label": "Google Play 韩国",
       "source_url": "https://play.google.com/store/apps/details?id=com.melihyildiz.scorepredict&hl=en&gl=kr",
+      "basis": "P1 官网含+86联系方式",
+      "contact": "—",
+      "pinned": false
+    },
+    {
+      "name": "Ritual+: Focus & Habit Tracker",
+      "platform": "google",
+      "category": "lifestyle",
+      "domestic": "自然选择（深圳）智能有限公司",
+      "confidence": "✅实锤",
+      "overseas": "美国 Google Play (原: FlashMonk Developer)",
+      "expected": "预约中",
+      "expected_raw": "Nov 6, 2026",
+      "source_ts": "2027-01-01",
+      "source_label": "Google Play 美国",
+      "source_url": "https://play.google.com/store/apps/details?id=com.ritualplus.com&hl=en&gl=us",
+      "basis": "P1 命中人工映射库 (eve)",
+      "contact": "—",
+      "pinned": false
+    },
+    {
+      "name": "BM Premier ENTERTAINER",
+      "platform": "google",
+      "category": "lifestyle",
+      "domestic": "The ENTERTAINER(运营壳)",
+      "confidence": "⚠️高度疑似",
+      "overseas": "沙特 Google Play (原: The ENTERTAINER)",
+      "expected": "预约中",
+      "expected_raw": "Feb 17, 2015",
+      "source_ts": "2027-01-01",
+      "source_label": "Google Play 沙特",
+      "source_url": "https://play.google.com/store/apps/details?id=com.theentertainerme.bmentertainer&hl=en&gl=sa",
+      "basis": "P1 官网含+86联系方式",
+      "contact": "—",
+      "pinned": false
+    },
+    {
+      "name": "Inter: Conta, Cartão e Pix",
+      "platform": "google",
+      "category": "utilities",
+      "domestic": "Banco Inter SA(运营壳)",
+      "confidence": "⚠️高度疑似",
+      "overseas": "马来西亚 Google Play (原: Banco Inter SA)",
+      "expected": "预约中",
+      "expected_raw": "May 4, 2016",
+      "source_ts": "2027-01-01",
+      "source_label": "Google Play 马来西亚",
+      "source_url": "https://play.google.com/store/apps/details?id=br.com.intermedium&hl=en&gl=my",
       "basis": "P1 官网含+86联系方式",
       "contact": "—",
       "pinned": false
